@@ -55,6 +55,7 @@ fancygit_theme_builder() {
     local staged_files
     local is_rich_notification
     local prompt_time
+    local prompt_k8s
     local path_sign
     local is_double_line
     local venv_name
@@ -81,6 +82,7 @@ fancygit_theme_builder() {
     path_sign=$(fancygit_theme_get_path_sign)
     is_double_line=$(fancygit_theme_get_double_line)
     venv_name=$(fancygit_theme_get_venv_name)
+    prompt_k8s=$(fancygit_theme_get_k8s_info)
 
     prompt_symbol="${user_symbol}\$${user_symbol_end}"
     prompt_path="${path}${path_sign}${path_end}${color_reset}"
@@ -135,12 +137,12 @@ fancygit_theme_builder() {
     then
         prompt_path="${path_git}${path_sign}${path_end}"
         prompt_branch="${branch}${branch_name}${branch_end}"
-        PS1="${prompt_time}${prompt_user_at_host}${prompt_path}${venv_name}${preposition_color} on ${prompt_branch}$(fancygit_get_notification_area "$is_rich_notification")"
+        PS1="${prompt_time}${prompt_k8s}${prompt_user_at_host}${prompt_path}${venv_name}${preposition_color} on ${prompt_branch}$(fancygit_get_notification_area "$is_rich_notification")"
         PS1="${bold_prompt}${PS1}${prompt_symbol}${is_double_line}${normal_prompt} "
         return
     fi
 
-    PS1="${bold_prompt}${prompt_time}${prompt_user_at_host}${prompt_path}${venv_name}${prompt_symbol}${is_double_line}${normal_prompt} "
+    PS1="${bold_prompt}${prompt_time}${prompt_k8s}${prompt_user_at_host}${prompt_path}${venv_name}${prompt_symbol}${is_double_line}${normal_prompt} "
 }
 
 # Here's where the magic happens!

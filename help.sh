@@ -39,6 +39,8 @@ FEATURE SWITCHER COMMANDS:
    fancygit --disable-host-name                   Hide host name. (It works for human theme only)
    fancygit --enable-git-clear                    Clear the terminal as part of some git aliases
    fancygit --disable-git-clear                   Do not clear the terminal with any git aliases
+   fancygit --enable-k8s-info                     Show current Kubernetes context and namespace.
+   fancygit --disable-k8s-info                    Hide Kubernetes context and namespace.
 
 THEME COMMANDS:
    fancygit --theme-default                       Change prompt to the default theme.

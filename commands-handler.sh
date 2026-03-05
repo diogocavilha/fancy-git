@@ -46,6 +46,8 @@ case "$1" in
     "--disable-user-symbol") fancygit_config_save "show_user_symbol_prompt" "false";;
     "--enable-git-clear") fancygit_config_save "git_use_clear" "true";;
     "--disable-git-clear") fancygit_config_save "git_use_clear" "false";;
+    "--enable-k8s-info") fancygit_config_save "show_k8s_info" "true";;
+    "--disable-k8s-info") fancygit_config_save "show_k8s_info" "false";;
 
     # Set Name and Host.
     "--set-user-name") fancygit_config_save "user_name" "$2";;
