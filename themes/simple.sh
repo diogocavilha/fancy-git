@@ -39,7 +39,7 @@ fancygit_theme_builder() {
     local user="${user_color_font_tag}${user_name}${color_reset}"
     local host="${host_color_font_tag}${host_name}${color_reset}"
     local at="${at_color_font_tag}@${color_reset}"
-    local user_at_host
+    local user_at_host=""
     local path="${workdir_color_font_tag}"
     local prompt_time
     local path_sign
