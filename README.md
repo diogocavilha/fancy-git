@@ -299,6 +299,24 @@ FANCYGIT_ICON_HAS_UNPUSHED_COMMITS
 FANCYGIT_ICON_VENV
 ```
 
+# :test_tube: Running the tests
+
+FancyGit has an automated test suite that covers its config, themes, aliases and git helpers. It only requires `bash`.
+
+```sh
+bash tests/run.sh
+```
+
+The tests run inside a temporary `HOME` with an isolated config, so your real `~/.fancy-git` setup is never touched. The runner prints a summary and exits with a non-zero status when any test fails.
+
+The same suite runs in CI on every pull request and on every push to `master`, through `.github/workflows/tests.yml`.
+
+To run the linter used by the CI:
+
+```sh
+shellcheck *.sh alias_functions/*.sh modules/*.sh tests/*.sh
+```
+
 # Contributors ✨
 
 Thanks goes to these wonderful people ([emoji key](https://allcontributors.org/docs/en/emoji-key)):
