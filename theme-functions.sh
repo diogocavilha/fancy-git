@@ -238,6 +238,48 @@ fancygit_theme_get_double_line() {
 }
 
 # ----------------------------------------------------------------------------------------------------------------------
+# Return the prompt time.
+#
+# return string Formated time.
+# ----------------------------------------------------------------------------------------------------------------------
+fancygit_theme_get_k8s_info() {
+    local show_k8s_info
+    local context
+    local namespace
+
+    show_k8s_info=$(fancygit_config_get "show_k8s_info" "false")
+
+    if [ "true" != "$show_k8s_info" ]
+    then
+        echo ""
+        return
+    fi
+
+    if ! command -v kubectl > /dev/null 2>&1
+    then
+        echo ""
+        return
+    fi
+
+    context=$(kubectl config current-context 2> /dev/null)
+
+    if [ "" = "$context" ]
+    then
+        echo ""
+        return
+    fi
+
+    namespace=$(kubectl config view --minify --output 'jsonpath={..namespace}' 2> /dev/null)
+
+    if [ "" = "$namespace" ]
+    then
+        namespace="default"
+    fi
+
+    echo "[$context:$namespace] "
+}
+
+# ----------------------------------------------------------------------------------------------------------------------
 # Change color scheme.
 # Show a warning in case the requested color scheme is not supported by current theme.
 #
