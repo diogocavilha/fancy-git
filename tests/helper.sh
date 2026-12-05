@@ -5,7 +5,7 @@
 FGT_PASSED=0
 FGT_FAILED=0
 FGT_TOTAL=0
-FGT_CURRENT_GROUP=""
+export FGT_CURRENT_GROUP=""
 FGT_SAVED_PWD=""
 
 # Print a group header
@@ -140,7 +140,7 @@ fgt_restore_cwd() {
 # Create a temporary git repository for testing
 fgt_create_repo() {
     FGT_TEST_REPO=$(mktemp -d)
-    cd "$FGT_TEST_REPO"
+    cd "$FGT_TEST_REPO" || return 1
     git init
     git config user.email "test@fancy-git.test"
     git config user.name "FancyGit Test"

@@ -7,6 +7,7 @@ PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 TESTS_DIR="$PROJECT_ROOT/tests"
 EXIT_CODE=0
 
+# shellcheck disable=SC2329
 cleanup() {
     rm -f "${FGT_CONFIG_FILE:-}" 2>/dev/null
     rm -f "${FGT_FAKE_HOME:-/dev/null}/.fancy-git" 2>/dev/null
@@ -18,7 +19,7 @@ trap 'cleanup' EXIT
 trap 'cleanup; exit 1' INT TERM
 
 # Source test helpers
-# shellcheck source=helper.sh
+# shellcheck source=/dev/null
 . "$TESTS_DIR/helper.sh"
 
 echo ""
@@ -41,17 +42,17 @@ export FANCYGIT_CONFIG_FILE="$FGT_CONFIG_FILE"
 
 # ── Source all project modules ─────────────────────────
 
-# shellcheck source=../version.sh
+# shellcheck source=/dev/null
 . "$PROJECT_ROOT/version.sh"
-# shellcheck source=../modules/settings-manager.sh
+# shellcheck source=/dev/null
 . "$PROJECT_ROOT/modules/settings-manager.sh"
-# shellcheck source=../modules/git-manager.sh
+# shellcheck source=/dev/null
 . "$PROJECT_ROOT/modules/git-manager.sh"
-# shellcheck source=../modules/update-manager.sh
+# shellcheck source=/dev/null
 . "$PROJECT_ROOT/modules/update-manager.sh"
-# shellcheck source=../modules/app-manager.sh
+# shellcheck source=/dev/null
 . "$PROJECT_ROOT/modules/app-manager.sh"
-# shellcheck source=../theme-functions.sh
+# shellcheck source=/dev/null
 . "$PROJECT_ROOT/theme-functions.sh"
 
 # Re-apply override after sourcing (modules may reset it)

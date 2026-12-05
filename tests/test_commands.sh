@@ -7,7 +7,6 @@
 
 fgt_header "command handler - all expected commands present"
 
-missing=0
 while IFS= read -r line; do
     # Extract the command from lines like: '    "--enable-full-path") fancygit_config_save "show_full_path" "true";;'
     cmd=$(echo "$line" | sed -n 's/^[[:space:]]*"\(--[^"]*\)".*/\1/p')

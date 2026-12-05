@@ -194,7 +194,7 @@ fgt_assert_not_empty "$icon" "returns non-empty icon for local branch"
 fgt_assert_neq "" "$icon" "icon is not empty for local branch"
 
 # Test with custom icon override
-FANCYGIT_ICON_LOCAL_BRANCH="CUSTOM_LOCAL"
+export FANCYGIT_ICON_LOCAL_BRANCH="CUSTOM_LOCAL"
 icon=$(fancygit_git_get_branch_icon "master")
 fgt_assert_eq "CUSTOM_LOCAL" "$icon" "respects FANCYGIT_ICON_LOCAL_BRANCH override"
 unset FANCYGIT_ICON_LOCAL_BRANCH
@@ -214,9 +214,9 @@ fgt_assert_eq "" "$result" "returns empty when no remote is configured"
 
 # With remote, after pushing everything
 FGT_REMOTE=$(mktemp -d)
-cd "$FGT_REMOTE"
+cd "$FGT_REMOTE" || exit 1
 git init --bare
-cd "$FGT_TEST_REPO"
+cd "$FGT_TEST_REPO" || exit 1
 git remote add origin "$FGT_REMOTE"
 git push -u origin master 2>/dev/null
 result=$(fancygit_git_get_unpushed_commits)
