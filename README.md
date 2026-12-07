@@ -271,13 +271,14 @@ Here you can see a list of available environment variables FancyGit will search 
 # Path is a git repository
 FANCYGIT_ICON_GIT_REPO
 
-# Only local branch icon.
+# The branch has no matching remote branch. This is checked first.
 FANCYGIT_ICON_LOCAL_BRANCH
 
-# Branch icon.
+# The branch has a matching remote branch and is not shown as merged.
 FANCYGIT_ICON_LOCAL_REMOTE_BRANCH
 
-# Merged branch icon.
+# A non-main branch is merged into a remote master, develop, or main branch.
+# This takes precedence over FANCYGIT_ICON_LOCAL_REMOTE_BRANCH.
 FANCYGIT_ICON_MERGED_BRANCH
 
 # Staged files.
