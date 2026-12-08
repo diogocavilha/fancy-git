@@ -69,7 +69,7 @@ fancygit_theme_builder() {
         user_at_host="${user}${at}${host}:"
     fi
 
-    if fancygit_config_is "show_host_prompt" "false"
+    if fancygit_config_is "show_host_prompt" "true"
     then
         user_at_host="${user}:"
     fi
