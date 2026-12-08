@@ -13,4 +13,5 @@ host_name:
 bold_prompt:false
 show_host_prompt:false
 show_user_symbol_prompt:false
+show_k8s_info:false
 fresh_file

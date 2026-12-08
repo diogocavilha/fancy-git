@@ -27,6 +27,7 @@ fancygit_theme_builder() {
     local host_color_font_tag="\\[\\e[38;5;${FANCYGIT_COLOR_SCHEME_HOST_FOREGROUND}m\\]"
     local at_color_font_tag="\\[\\e[38;5;${FANCYGIT_COLOR_SCHEME_AT_FOREGROUND}m\\]"
     local workdir_color_font_tag="\\[\\e[38;5;${FANCYGIT_COLOR_SCHEME_WORKDIR_FOREGROUND}m\\]"
+    local k8s_color_font_tag
     local color_reset="\\[\\e[39m\\]"
 
     local user_name
@@ -42,6 +43,7 @@ fancygit_theme_builder() {
     local user_at_host=""
     local path="${workdir_color_font_tag}"
     local prompt_time
+    local prompt_k8s
     local path_sign
     local is_double_line
     local venv_name
@@ -63,6 +65,7 @@ fancygit_theme_builder() {
     venv_name=$(fancygit_theme_get_venv_name)
     branch_area=$(__fancygit_theme_get_branch_area)
     where="${path}${path_sign}${color_reset}"
+    prompt_k8s=$(fancygit_theme_get_k8s_info)
 
     if fancygit_config_is "show_user_at_machine" "true"
     then
@@ -79,7 +82,7 @@ fancygit_theme_builder() {
         venv_name="($venv_name) "
     fi
 
-    PS1="${bold_prompt}${venv_name}${prompt_time}${user_at_host}$where\$${branch_area}${is_double_line}${normal_prompt} "
+    PS1="${bold_prompt}${venv_name}${prompt_time}${prompt_k8s}${user_at_host}$where\$${branch_area}${is_double_line}${normal_prompt} "
 }
 
 # ----------------------------------------------------------------------------------------------------------------------
