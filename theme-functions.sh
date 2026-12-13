@@ -238,9 +238,10 @@ fancygit_theme_get_double_line() {
 }
 
 # ----------------------------------------------------------------------------------------------------------------------
-# Return the prompt time.
+# Return the current Kubernetes context and namespace, formatted as "[context:namespace] ".
+# Return an empty string when the feature is disabled, kubectl is missing or there is no current context.
 #
-# return string Formated time.
+# return string Formatted Kubernetes info.
 # ----------------------------------------------------------------------------------------------------------------------
 fancygit_theme_get_k8s_info() {
     local show_k8s_info

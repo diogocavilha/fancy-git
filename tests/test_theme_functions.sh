@@ -43,6 +43,53 @@ fgt_assert_not_empty "$result" "returns non-empty when double_line=true"
 
 fancygit_config_save "double_line" "false"
 
+# ─── fancygit_theme_get_k8s_info ─────────────────────────
+
+fgt_header "fancygit_theme_get_k8s_info"
+
+fancygit_config_save "show_k8s_info" "false"
+result=$(fancygit_theme_get_k8s_info)
+fgt_assert_eq "" "$result" "returns empty when show_k8s_info=false"
+
+fancygit_config_save "show_k8s_info" "true"
+
+# Fake kubectl so the tests do not depend on a real cluster.
+fgt_k8s_bin=$(mktemp -d)
+fgt_k8s_path="$PATH"
+
+# Isolated PATH with only grep (needed by the config reader), so kubectl is not found.
+ln -s "$(command -v grep)" "$fgt_k8s_bin/grep"
+result=$(PATH="$fgt_k8s_bin" fancygit_theme_get_k8s_info)
+fgt_assert_eq "" "$result" "returns empty when kubectl is not installed"
+
+cat > "$fgt_k8s_bin/kubectl" <<'FAKE'
+#!/bin/sh
+case "$*" in
+    "config current-context") [ -n "$FGT_K8S_CONTEXT" ] && echo "$FGT_K8S_CONTEXT";;
+    *"jsonpath"*) echo "$FGT_K8S_NAMESPACE";;
+esac
+FAKE
+chmod +x "$fgt_k8s_bin/kubectl"
+PATH="$fgt_k8s_bin:$fgt_k8s_path"
+
+export FGT_K8S_CONTEXT="" FGT_K8S_NAMESPACE=""
+result=$(fancygit_theme_get_k8s_info)
+fgt_assert_eq "" "$result" "returns empty when there is no current context"
+
+export FGT_K8S_CONTEXT="prod" FGT_K8S_NAMESPACE="web"
+result=$(fancygit_theme_get_k8s_info)
+fgt_assert_eq "[prod:web] " "$result" "returns [context:namespace] when both are set"
+
+export FGT_K8S_NAMESPACE=""
+result=$(fancygit_theme_get_k8s_info)
+fgt_assert_eq "[prod:default] " "$result" "falls back to namespace 'default'"
+
+# Restore
+PATH="$fgt_k8s_path"
+rm -rf "$fgt_k8s_bin"
+unset fgt_k8s_bin fgt_k8s_path FGT_K8S_CONTEXT FGT_K8S_NAMESPACE
+fancygit_config_save "show_k8s_info" "false"
+
 # ─── fancygit_theme_get_venv_name ────────────────────────
 
 fgt_header "fancygit_theme_get_venv_name"

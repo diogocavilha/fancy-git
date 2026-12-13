@@ -2,6 +2,10 @@
 
 > Any trouble, please visit the [troubleshooting page](https://github.com/diogocavilha/fancy-git/blob/master/TROUBLESHOOTING.md)
 
+## v7.7.0
+- Add `fancygit --enable-k8s-info` command to show the current Kubernetes context and namespace on prompt.
+- Add `fancygit --disable-k8s-info` command to hide the Kubernetes context and namespace on prompt.
+
 ## v7.6.2
 - Fix simple theme prompt not updating when host name is enabled/disabled in the same shell session.
 
