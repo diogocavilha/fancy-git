@@ -33,6 +33,8 @@ _fancygit() {
         --disable-user-symbol \
         --enable-git-clear \
         --disable-git-clear \
+        --enable-k8s-info \
+        --disable-k8s-info \
         --set-user-name \
         --unset-user-name \
         --set-host-name \

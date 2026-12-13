@@ -80,7 +80,7 @@ Environment: `FANCYGIT_CONFIG_FILE` overrides the default config path (used by t
 Always run `bash tests/run.sh` and `shellcheck` before considering a change complete.
 
 ## Versioning
-- Version in `version.sh`: `export FANCYGIT_VERSION="7.6.1"`
+- Version in `version.sh`: `export FANCYGIT_VERSION="7.7.0"`
 - Update both `version.sh` and `CHANGELOG.md` when releasing.
 
 ## Config keys
@@ -103,6 +103,7 @@ All keys live in `~/.fancy-git/app_config` (key:value, one per line). `app_confi
 | `bold_prompt` | `false` | Bold text in prompt |
 | `show_host_prompt` | `false` | Show host segment |
 | `show_user_symbol_prompt` | `false` | Show user symbol (`$`/`#`) segment |
+| `show_k8s_info` | `false` | Show Kubernetes context and namespace (requires `kubectl`) |
 
 Reset all to defaults: `fancygit --reset`
 

@@ -79,6 +79,7 @@ fancygit_theme_builder() {
     local time="${time_color_bg_tag}${time_color_tag}"
     local time_end=""
     local prompt_time
+    local prompt_k8s
     local prompt_user
     local prompt_env
     local prompt_path
@@ -107,6 +108,7 @@ fancygit_theme_builder() {
     prompt_path=$(fancygit_theme_get_path_sign)
     prompt_symbol="${user_symbol} \$ ${user_symbol_end}"
     prompt_double_line=$(fancygit_theme_get_double_line)
+    prompt_k8s=$(fancygit_theme_get_k8s_info)
 
     if fancygit_config_is "show_user_at_machine" "true"
     then
@@ -124,7 +126,7 @@ fancygit_theme_builder() {
         # No branch found, so we're not in a git repo.
         prompt_env=$(__fancygit_get_venv_icon)
         prompt_path="${path}${prompt_env} ${prompt_path} ${path_end}${workdir_color_tag}${bg_none}${separator}${none}"
-        PS1="${clear}${bold_prompt}${prompt_time}${prompt_user}${prompt_symbol}${prompt_path}${clear}${normal_prompt}${prompt_double_line} "
+        PS1="${clear}${bold_prompt}${prompt_time}${prompt_k8s}${prompt_user}${prompt_symbol}${prompt_path}${clear}${normal_prompt}${prompt_double_line} "
         return
     fi
 
@@ -156,7 +158,7 @@ fancygit_theme_builder() {
     notification_area=$(fancygit_get_notification_area "$is_rich_notification")
     prompt_path="${path_git}${notification_area} ${prompt_path} ${path_end}"
     prompt_branch="${branch} $(fancygit_git_get_branch_icon "${branch_name}") ${branch_name} ${branch_end}"
-    PS1="${clear}${bold_prompt}${prompt_time}${prompt_user}${prompt_symbol}${prompt_path}${prompt_branch}${clear}${normal_prompt}${prompt_double_line} "
+    PS1="${clear}${bold_prompt}${prompt_time}${prompt_k8s}${prompt_user}${prompt_symbol}${prompt_path}${prompt_branch}${clear}${normal_prompt}${prompt_double_line} "
 }
 
 # Here's where the magic happens!
